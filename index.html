@@ -1185,7 +1185,27 @@
             document.getElementById("stickyBar").style.display = "none";
             document.getElementById("resultScreen").classList.remove("hidden");
             window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+                    // Gửi kết quả tự động về Google Sheets
+            const WEB_APP_URL = "https://script.google.com/macros/s/AKfycby0SXv52vEX0UjECXJL2eD2ASc8I7ZNQgRmJwOl9sMWLN1-nMM4hLLceig61ZLTrxI/exec";
+            const payload = {
+                submittedAt: nowStr,
+                name: currentStudentName,
+                cls: currentStudentClass,
+                attempt: attemptHistory.length,
+                duration: timeStr,
+                p1: `${p1Correct} / 12`,
+                p2: `${p2TotalCorrectItems} / 16`,
+                p3: `${p3Correct} / 3`,
+                answered: `${answeredTotal} / 31`,
+                score: formatVNNumber(totalScore, 2)
+            };
+            fetch(WEB_APP_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify(payload)
+            }).catch(err => console.error("Lỗi gửi điểm:", err));
+}
 
         function retakeQuiz() {
             initAttempt();
